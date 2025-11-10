@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg text-center">
+    <h2 class="text-2xl font-bold mb-4">Identification Result</h2>
+    <img src="{{ url_for('static', filename=image.split('static/')[1]) }}" class="mx-auto mb-4 rounded" width="300">
+    <p class="text-lg"><strong>Plant / Disease:</strong> {{ result.plant_name }}</p>
+    <p class="text-lg mt-2"><strong>Treatment Instructions:</strong> {{ result.care }}</p>
+    <p class="mt-2"><a href="{{ result.google_search }}" target="_blank" class="text-green-700 hover:underline">Search on Google for more</a></p>
+    <div class="mt-4">
+        <a href="{{ url_for('upload') }}" class="bg-green-700 text-white p-2 rounded hover:bg-green-800">Upload Another Image</a>
+        <a href="{{ url_for('history') }}" class="bg-gray-700 text-white p-2 rounded hover:bg-gray-800 ml-2">View History</a>
+    </div>
+</div>
+{% endblock %}

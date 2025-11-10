@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <h2>{{ _('Sign up') }}</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ _('Name') }}: {{ form.name(size=32) }}</label><br>
+    <label>{{ _('Email') }}: {{ form.email(size=32) }}</label><br>
+    <label>{{ _('Password') }}: {{ form.password(size=32) }}</label><br>
+    <label>{{ _('Language') }}: {{ form.locale() }}</label><br>
+    {{ form.submit() }}
+    <p>I have an account <a href="{{ url_for('login') }}">Log In</a></p>
+  </form>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+      <img src="{{ url_for('static', filename='logo.svg') }}" alt="Plant Health App Logo" width="250" height="250">
+      <h1>AGROVISION</h1>
+  
+        <h2>Welcome to Plant Disease Identifier 🌿</h2>
+        <p>Upload a photo of your plant and detect diseases instantly.</p>
+       
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <h2>Features</h2>
+    <div class="feature-cards">
+        <div class="card">
+            <h3>Disease Detection</h3>
+            <p>Take a picture of your plant to identify diseases accurately and quickly.</p>
+        </div>
+        <div class="card">
+            <h3>Care Recommendations</h3>
+            <p>Get suggestions for watering, fertilization, and pest control based on disease diagnosis.</p>
+        </div>
+        <div class="card">
+            <h3>Personalized Dashboard</h3>
+            <p>Track all your plants, their disease history, and care schedules in one place.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Call-to-Action Section -->
+<section class="cta-bottom">
+    <h2>Protect your crops and grow smarter!</h2>
+    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-large">Sign Up Now</a>
+</section>
+{% endblock %}

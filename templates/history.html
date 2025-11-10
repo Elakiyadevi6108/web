@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+    <h2 class="text-2xl font-bold mb-4 text-center">Upload History</h2>
+    {% if uploads.count() > 0 %}
+    <table class="min-w-full border">
+        <thead>
+            <tr class="bg-green-200">
+                <th class="p-2 border">Date</th>
+                <th class="p-2 border">Plant / Disease</th>
+                <th class="p-2 border">View / Google Search</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for upload in uploads %}
+            <tr class="text-center">
+                <td class="p-2 border">{{ upload.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="p-2 border">{{ upload.plant_name }}</td>
+                <td class="p-2 border">
+                    <a href="{{ url_for('static', filename='uploads/' ~ upload.filename) }}" target="_blank" class="text-green-700 hover:underline">View Image</a>
+                    <a href="https://www.google.com/search?q={{ upload.plant_name }}+plant+disease+treatment" target="_blank" class="ml-2 text-blue-700 hover:underline">Google</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-center">No uploads yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

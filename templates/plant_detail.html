@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="card-title">{{ plant.name }}</h2>
+    <p class="card-text">{{ plant.description }}</p>
+    
+    {% if plant.disease %}
+      <p><strong>Disease Detected:</strong> 
+        <a href="https://www.google.com/search?q={{ plant.disease | urlencode }}" target="_blank">
+          {{ plant.disease }}
+        </a>
+      </p>
+    {% endif %}
+    
+    <p><strong>{{ _('Watering advice') }}:</strong> {{ advice }}</p>
+    
+    {% if weather %}
+        <p><strong>{{ _('Current weather') }}:</strong> {{ weather }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">{{ _('Back to Dashboard') }}</a>
+{% endblock %}

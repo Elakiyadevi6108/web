@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Upload Plant Image</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="plant_image" accept="image/*" required>
+        <input type="submit" value="Identify Disease">
+    </form>
+</div>
+{% endblock %}
